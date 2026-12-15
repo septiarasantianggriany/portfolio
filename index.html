@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Septiara Santi Anggriany</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fffafb;
+            color: #403840;
+            line-height: 1.7;
+        }
+
+        :root {
+            --pink: #d98da9;
+            --pink-light: #f8e8ee;
+            --pink-dark: #a85f7c;
+            --text: #403840;
+            --muted: #817780;
+            --white: #ffffff;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255,255,255,0.95);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 15px rgba(80,40,60,0.05);
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--pink-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink-dark);
+        }
+
+        .hero {
+            min-height: 580px;
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(120deg, #fffafb, #f9eaf0);
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text .greeting {
+            color: var(--pink-dark);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.3;
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: var(--pink-dark);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--pink-dark);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #87465f;
+            transform: translateY(-3px);
+        }
+
+        .hero-circle {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: #f0cbd8;
+            border: 12px solid white;
+            box-shadow: 0 10px 35px rgba(150,90,110,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink-dark);
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+        }
+
+        section {
+            padding: 85px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+            color: var(--pink-dark);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .skill {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-size: 12px;
+        }
+
+        .gray-section {
+            background: #fdf3f6;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(100,50,70,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(100,50,70,0.1);
+        }
+
+        .card .icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .contact-content {
+            max-width: 650px;
+            text-align: center;
+            margin: auto;
+        }
+
+        .contact-content p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            background: #493b43;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 65px 7%;
+            }
+
+            .hero-circle {
+                width: 210px;
+                height: 210px;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Septiara.</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <div class="greeting">HELLO, WELCOME TO MY PORTFOLIO</div>
+            <h1>Hi, I'm <span>Septiara Santi Anggriany</span></h1>
+            <p>
+                Welcome to my personal portfolio website.
+                Here, I share my background, experiences,
+                projects, and professional journey.
+            </p>
+            <a href="#about" class="btn">Discover More</a>
+        </div>
+
+        <div class="hero-circle">
+            Your Photo<br>Here
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-title">
+            <span>Get to know me</span>
+            <h2>About Me</h2>
+        </div>
+
+        <div class="about-content">
+            <p>
+                Hello! My name is Septiara Santi Anggriany.
+                I am interested in statistics, data analysis,
+                data processing, and data visualization.
+                This website is a place to introduce myself
+                and showcase my academic and professional journey.
+            </p>
+
+            <div class="skills">
+                <div class="skill">Statistics</div>
+                <div class="skill">Data Analysis</div>
+                <div class="skill">Data Processing</div>
+                <div class="skill">Data Visualization</div>
+                <div class="skill">Microsoft Excel</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gray-section" id="experience">
+        <div class="section-title">
+            <span>My journey</span>
+            <h2>Experience</h2>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🎓</div>
+                <h3>Education</h3>
+                <p>
+                    Add your educational background,
+                    university, and study program here.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">💼</div>
+                <h3>Work Experience</h3>
+                <p>
+                    Add your internship, work experience,
+                    or professional activities here.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌷</div>
+                <h3>Organization</h3>
+                <p>
+                    Add your organizational experience,
+                    committees, and volunteer activities.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-title">
+            <span>What I've worked on</span>
+            <h2>My Projects</h2>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">📊</div>
+                <h3>Data Analysis</h3>
+                <p>
+                    Add a description of your data analysis
+                    projects and the tools you used.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📈</div>
+                <h3>Data Visualization</h3>
+                <p>
+                    Showcase your charts, dashboards,
+                    and statistical visualizations.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📁</div>
+                <h3>Other Projects</h3>
+                <p>
+                    Showcase other academic, research,
+                    or professional projects.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gray-section" id="certificates">
+        <div class="section-title">
+            <span>My achievements</span>
+            <h2>Certificates</h2>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🏅</div>
+                <h3>Certificate 01</h3>
+                <p>Add your certificate name and year here.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🏅</div>
+                <h3>Certificate 02</h3>
+                <p>Add your certificate name and year here.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🏅</div>
+                <h3>Certificate 03</h3>
+                <p>Add your certificate name and year here.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">
+            <span>Let's connect</span>
+            <h2>Contact Me</h2>
+        </div>
+
+        <div class="contact-content">
+            <p>
+                Thank you for visiting my portfolio.
+                Feel free to contact me for collaboration,
+                professional opportunities, or networking.
+            </p>
+            <a href="mailto:your-email@example.com" class="btn">
+                Send Me an Email
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Septiara Santi Anggriany | Personal Portfolio
+    </footer>
+
+</body>
+</html>
