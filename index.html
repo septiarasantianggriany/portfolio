@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Septiara Santi Anggriany</title>
+
+    <title>Septiara Santi Anggriany | Portfolio</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +19,6 @@
             --pink-soft: #fff6f9;
             --white: #ffffff;
             --gray: #77717a;
-            --gray-light: #f5f4f5;
             --dark: #39323a;
         }
 
@@ -32,7 +32,7 @@
         body {
             font-family: 'DM Sans', sans-serif;
             color: var(--dark);
-            background: var(--white);
+            background: white;
             line-height: 1.7;
         }
 
@@ -50,31 +50,62 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
             padding: 18px 7%;
-            background: rgba(255,255,255,0.96);
+            background: rgba(255,255,255,.97);
             border-bottom: 1px solid #f0e7eb;
         }
 
         .logo {
             font-family: 'Playfair Display', serif;
-            font-size: 25px;
+            font-size: 21px;
             font-weight: 700;
             color: var(--pink-dark);
+            white-space: nowrap;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 25px;
+            gap: 23px;
         }
 
         .nav-links a {
             font-size: 13px;
             font-weight: 600;
-            transition: 0.3s;
+            transition: .3s;
         }
 
         .nav-links a:hover {
+            color: var(--pink-dark);
+        }
+
+        .language {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .language button {
+            border: none;
+            background: transparent;
+            color: #999;
+            font: inherit;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .language button.active,
+        .language button:hover {
             color: var(--pink-dark);
         }
 
@@ -143,7 +174,8 @@
             border-radius: 9px;
             font-size: 13px;
             font-weight: 600;
-            transition: 0.3s;
+            transition: .3s;
+            cursor: pointer;
         }
 
         .btn-primary {
@@ -166,6 +198,51 @@
             background: var(--pink-light);
         }
 
+        /* CV DROPDOWN */
+
+        .cv-dropdown {
+            position: relative;
+        }
+
+        .cv-dropdown summary {
+            list-style: none;
+        }
+
+        .cv-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .cv-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 9px);
+            left: 0;
+            width: 210px;
+            background: white;
+            border: 1px solid #f0dce5;
+            border-radius: 10px;
+            padding: 8px;
+            box-shadow: 0 10px 25px rgba(80,40,60,.12);
+            z-index: 20;
+        }
+
+        .cv-dropdown[open] .cv-menu {
+            display: block;
+        }
+
+        .cv-menu a {
+            display: block;
+            padding: 10px;
+            border-radius: 7px;
+            font-size: 12px;
+            color: var(--dark);
+        }
+
+        .cv-menu a:hover {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+        }
+
         .social-links {
             display: flex;
             gap: 22px;
@@ -184,7 +261,6 @@
             flex: 0 0 38%;
             display: flex;
             justify-content: center;
-            position: relative;
         }
 
         .photo-frame {
@@ -199,14 +275,14 @@
             text-align: center;
             color: var(--pink-dark);
             padding: 25px;
-            box-shadow: 0 15px 40px rgba(150,90,115,0.12);
+            box-shadow: 0 15px 40px rgba(150,90,115,.12);
         }
 
         .photo-frame span {
             font-size: 13px;
         }
 
-        /* GENERAL SECTION */
+        /* GENERAL SECTIONS */
 
         section:not(.hero) {
             padding: 85px 9%;
@@ -291,12 +367,12 @@
             background: white;
             border: 1px solid #f1e6eb;
             border-radius: 14px;
-            transition: 0.3s;
+            transition: .3s;
         }
 
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(120,70,90,0.08);
+            box-shadow: 0 12px 25px rgba(120,70,90,.08);
         }
 
         .card-icon {
@@ -377,16 +453,36 @@
 
         /* RESPONSIVE */
 
+        @media (max-width: 1050px) {
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .nav-right {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
         @media (max-width: 850px) {
             nav {
                 flex-direction: column;
-                gap: 15px;
+                gap: 13px;
+            }
+
+            .nav-right {
+                flex-direction: column;
+                gap: 8px;
             }
 
             .nav-links {
                 justify-content: center;
                 flex-wrap: wrap;
-                gap: 15px;
+                gap: 12px;
             }
 
             .hero {
@@ -409,6 +505,10 @@
         }
 
         @media (max-width: 550px) {
+            .logo {
+                font-size: 19px;
+            }
+
             .hero {
                 padding: 60px 6%;
             }
@@ -430,6 +530,11 @@
             .section-heading h2 {
                 font-size: 29px;
             }
+
+            .cv-menu {
+                left: 50%;
+                transform: translateX(-50%);
+            }
         }
     </style>
 </head>
@@ -438,15 +543,23 @@
 
     <!-- NAVIGATION -->
     <nav>
-        <div class="logo">Septiara.</div>
+        <a href="#home" class="logo">Septiara Santi Anggriany.</a>
 
-        <div class="nav-links">
-            <a href="#about">Tentang</a>
-            <a href="#experience">Pengalaman</a>
-            <a href="#projects">Proyek</a>
-            <a href="#skills">Keahlian</a>
-            <a href="#certificates">Pelatihan</a>
-            <a href="#contact">Kontak</a>
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="#about" data-i18n="navAbout">Tentang</a>
+                <a href="#experience" data-i18n="navExperience">Pengalaman</a>
+                <a href="#projects" data-i18n="navProjects">Proyek</a>
+                <a href="#skills" data-i18n="navSkills">Keahlian</a>
+                <a href="#certificates" data-i18n="navCertificates">Sertifikat</a>
+                <a href="#contact" data-i18n="navContact">Kontak</a>
+            </div>
+
+            <div class="language">
+                <button type="button" id="langEN" onclick="setLanguage('en')">EN</button>
+                <span>|</span>
+                <button type="button" id="langID" class="active" onclick="setLanguage('id')">ID</button>
+            </div>
         </div>
     </nav>
 
@@ -454,16 +567,20 @@
     <section class="hero" id="home">
 
         <div class="hero-content">
-            <div class="eyebrow">● PORTOFOLIO PRIBADI</div>
+            <div class="eyebrow" data-i18n="eyebrow">
+                ● PORTOFOLIO PRIBADI
+            </div>
 
             <h1>
-                Halo, saya<br>
+                <span data-i18n="greeting">Halo, saya</span><br>
                 <span>Septiara Santi Anggriany.</span>
             </h1>
 
-            <h3>Statistika · Data & Analytics</h3>
+            <h3 data-i18n="profession">
+                Statistika · Data & Analytics
+            </h3>
 
-            <p>
+            <p data-i18n="heroDescription">
                 Saya tertarik mengubah data menjadi informasi
                 yang bermakna melalui pengolahan data, analisis
                 statistik, dan visualisasi. Saya senang belajar,
@@ -471,24 +588,46 @@
             </p>
 
             <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary">
+                <a href="#projects" class="btn btn-primary"
+                   data-i18n="projectButton">
                     Jelajahi Proyek ↗
                 </a>
 
-                <a href="#contact" class="btn btn-outline">
-                    Hubungi Saya →
-                </a>
+                <details class="cv-dropdown">
+                    <summary class="btn btn-outline"
+                             data-i18n="cvButton">
+                        Unduh CV ↓
+                    </summary>
+
+                    <div class="cv-menu">
+                        <a href="documents/CV-Indonesia.pdf"
+                           download data-i18n="cvIndonesia">
+                            📄 CV Bahasa Indonesia
+                        </a>
+
+                        <a href="documents/English-CV.pdf"
+                           download data-i18n="cvEnglish">
+                            📄 English CV
+                        </a>
+                    </div>
+                </details>
             </div>
 
             <div class="social-links">
-                <a href="#" target="_blank">LinkedIn ↗</a>
-                <a href="#contact">Hubungi Saya</a>
+                <a href="#" target="_blank" data-i18n="linkedin">
+                    LinkedIn ↗
+                </a>
+                <a href="#contact" data-i18n="contactMe">
+                    Hubungi Saya
+                </a>
             </div>
         </div>
 
         <div class="hero-photo">
             <div class="photo-frame">
-                <span>Foto Profil<br>Akan Ditambahkan</span>
+                <span data-i18n="photoPlaceholder">
+                    Foto Profil<br>Akan Ditambahkan
+                </span>
             </div>
         </div>
 
@@ -497,13 +636,15 @@
     <!-- ABOUT -->
     <section id="about">
         <div class="section-heading">
-            <span>Get to know me</span>
-            <h2>Tentang Saya</h2>
-            <p>Mengenal lebih dekat latar belakang dan minat saya.</p>
+            <span data-i18n="aboutLabel">Get to know me</span>
+            <h2 data-i18n="aboutTitle">Tentang Saya</h2>
+            <p data-i18n="aboutSubtitle">
+                Mengenal lebih dekat latar belakang dan minat saya.
+            </p>
         </div>
 
         <div class="about">
-            <p>
+            <p data-i18n="aboutDescription">
                 Saya adalah pribadi yang memiliki ketertarikan
                 pada bidang statistika dan analisis data.
                 Saya senang mempelajari cara mengolah data,
@@ -515,18 +656,24 @@
 
             <div class="about-details">
                 <div class="detail">
-                    <h3>🎓 Pendidikan</h3>
-                    <p>Informasi pendidikan saya.</p>
+                    <h3 data-i18n="education">🎓 Pendidikan</h3>
+                    <p data-i18n="educationDescription">
+                        Informasi pendidikan saya.
+                    </p>
                 </div>
 
                 <div class="detail">
-                    <h3>📊 Bidang Minat</h3>
-                    <p>Statistika dan analisis data.</p>
+                    <h3 data-i18n="interest">📊 Bidang Minat</h3>
+                    <p data-i18n="interestDescription">
+                        Statistika dan analisis data.
+                    </p>
                 </div>
 
                 <div class="detail">
-                    <h3>🌷 Pengembangan</h3>
-                    <p>Belajar dan berkembang secara profesional.</p>
+                    <h3 data-i18n="development">🌷 Pengembangan</h3>
+                    <p data-i18n="developmentDescription">
+                        Belajar dan berkembang secara profesional.
+                    </p>
                 </div>
             </div>
         </div>
@@ -535,31 +682,42 @@
     <!-- EXPERIENCE -->
     <section class="soft-section" id="experience">
         <div class="section-heading">
-            <span>My journey</span>
-            <h2>Pengalaman</h2>
-            <p>Perjalanan pendidikan dan pengalaman profesional.</p>
+            <span data-i18n="journeyLabel">My journey</span>
+            <h2 data-i18n="experienceTitle">Pengalaman</h2>
+            <p data-i18n="experienceSubtitle">
+                Perjalanan pendidikan dan pengalaman profesional.
+            </p>
         </div>
 
         <div class="cards">
             <div class="card">
                 <div class="card-icon">🎓</div>
-                <div class="date">PENDIDIKAN</div>
-                <h3>Riwayat Pendidikan</h3>
-                <p>Tambahkan nama universitas, program studi, dan tahun pendidikan.</p>
+                <div class="date" data-i18n="educationLabel">PENDIDIKAN</div>
+                <h3 data-i18n="educationCard">Riwayat Pendidikan</h3>
+                <p data-i18n="educationCardDescription">
+                    Tambahkan nama universitas, program studi,
+                    dan tahun pendidikan.
+                </p>
             </div>
 
             <div class="card">
                 <div class="card-icon">💼</div>
-                <div class="date">PENGALAMAN KERJA</div>
-                <h3>Pengalaman Profesional</h3>
-                <p>Tambahkan pengalaman magang, pekerjaan, dan kegiatan profesional.</p>
+                <div class="date" data-i18n="workLabel">PENGALAMAN KERJA</div>
+                <h3 data-i18n="workCard">Pengalaman Profesional</h3>
+                <p data-i18n="workDescription">
+                    Tambahkan pengalaman magang, pekerjaan,
+                    dan kegiatan profesional.
+                </p>
             </div>
 
             <div class="card">
                 <div class="card-icon">🤝</div>
-                <div class="date">ORGANISASI</div>
-                <h3>Organisasi & Kepanitiaan</h3>
-                <p>Tambahkan pengalaman organisasi, kepanitiaan, dan kegiatan lainnya.</p>
+                <div class="date" data-i18n="organizationLabel">ORGANISASI</div>
+                <h3 data-i18n="organizationCard">Organisasi & Kepanitiaan</h3>
+                <p data-i18n="organizationDescription">
+                    Tambahkan pengalaman organisasi,
+                    kepanitiaan, dan kegiatan lainnya.
+                </p>
             </div>
         </div>
     </section>
@@ -567,28 +725,36 @@
     <!-- PROJECTS -->
     <section id="projects">
         <div class="section-heading">
-            <span>My works</span>
-            <h2>Proyek Saya</h2>
-            <p>Beberapa karya dan proyek yang pernah saya kerjakan.</p>
+            <span data-i18n="worksLabel">My works</span>
+            <h2 data-i18n="projectsTitle">Proyek Saya</h2>
+            <p data-i18n="projectsSubtitle">
+                Beberapa karya dan proyek yang pernah saya kerjakan.
+            </p>
         </div>
 
         <div class="cards">
             <div class="card">
                 <div class="card-icon">📊</div>
-                <h3>Analisis Data</h3>
-                <p>Tambahkan proyek analisis data dan metode yang digunakan.</p>
+                <h3 data-i18n="analysisCard">Analisis Data</h3>
+                <p data-i18n="analysisDescription">
+                    Tambahkan proyek analisis data dan metode yang digunakan.
+                </p>
             </div>
 
             <div class="card">
                 <div class="card-icon">📈</div>
-                <h3>Visualisasi Data</h3>
-                <p>Tampilkan hasil visualisasi, grafik, dan dashboard.</p>
+                <h3 data-i18n="visualCard">Visualisasi Data</h3>
+                <p data-i18n="visualDescription">
+                    Tampilkan hasil visualisasi, grafik, dan dashboard.
+                </p>
             </div>
 
             <div class="card">
                 <div class="card-icon">📚</div>
-                <h3>Penelitian</h3>
-                <p>Tambahkan penelitian akademik atau tugas akhir.</p>
+                <h3 data-i18n="researchCard">Penelitian</h3>
+                <p data-i18n="researchDescription">
+                    Tambahkan penelitian akademik atau tugas akhir.
+                </p>
             </div>
         </div>
     </section>
@@ -596,9 +762,11 @@
     <!-- SKILLS -->
     <section class="soft-section" id="skills">
         <div class="section-heading">
-            <span>What I can do</span>
-            <h2>Keahlian</h2>
-            <p>Bidang kemampuan dan tools yang saya pelajari.</p>
+            <span data-i18n="skillsLabel">What I can do</span>
+            <h2 data-i18n="skillsTitle">Keahlian</h2>
+            <p data-i18n="skillsSubtitle">
+                Bidang kemampuan dan tools yang saya pelajari.
+            </p>
         </div>
 
         <div class="skills-list">
@@ -615,28 +783,36 @@
     <!-- CERTIFICATES -->
     <section id="certificates">
         <div class="section-heading">
-            <span>My achievements</span>
-            <h2>Pelatihan & Sertifikat</h2>
-            <p>Pelatihan, seminar, dan pencapaian yang pernah diikuti.</p>
+            <span data-i18n="achievementLabel">My achievements</span>
+            <h2 data-i18n="certificatesTitle">Sertifikat</h2>
+            <p data-i18n="certificatesSubtitle">
+                Pelatihan, seminar, dan pencapaian yang pernah diikuti.
+            </p>
         </div>
 
         <div class="cards">
             <div class="card">
                 <div class="card-icon">🏅</div>
-                <h3>Sertifikat 01</h3>
-                <p>Tambahkan nama pelatihan dan tahun penerbitan.</p>
+                <h3 data-i18n="certificateOne">Sertifikat 01</h3>
+                <p data-i18n="certificateDescription">
+                    Tambahkan nama pelatihan dan tahun penerbitan.
+                </p>
             </div>
 
             <div class="card">
                 <div class="card-icon">🏅</div>
-                <h3>Sertifikat 02</h3>
-                <p>Tambahkan nama pelatihan dan tahun penerbitan.</p>
+                <h3 data-i18n="certificateTwo">Sertifikat 02</h3>
+                <p data-i18n="certificateDescription">
+                    Tambahkan nama pelatihan dan tahun penerbitan.
+                </p>
             </div>
 
             <div class="card">
                 <div class="card-icon">🏅</div>
-                <h3>Sertifikat 03</h3>
-                <p>Tambahkan nama pelatihan dan tahun penerbitan.</p>
+                <h3 data-i18n="certificateThree">Sertifikat 03</h3>
+                <p data-i18n="certificateDescription">
+                    Tambahkan nama pelatihan dan tahun penerbitan.
+                </p>
             </div>
         </div>
     </section>
@@ -644,19 +820,20 @@
     <!-- CONTACT -->
     <section class="soft-section" id="contact">
         <div class="section-heading">
-            <span>Let's connect</span>
-            <h2>Hubungi Saya</h2>
+            <span data-i18n="connectLabel">Let's connect</span>
+            <h2 data-i18n="contactTitle">Hubungi Saya</h2>
         </div>
 
         <div class="contact">
-            <p>
+            <p data-i18n="contactDescription">
                 Terima kasih telah mengunjungi portofolio saya.
                 Saya terbuka untuk berjejaring, berkolaborasi,
                 dan kesempatan profesional lainnya.
             </p>
 
             <a href="mailto:emailkamu@example.com"
-               class="btn btn-primary">
+               class="btn btn-primary"
+               data-i18n="emailButton">
                 Kirim Email ✉
             </a>
         </div>
@@ -665,8 +842,195 @@
     <!-- FOOTER -->
     <footer>
         © 2026 <span>Septiara Santi Anggriany</span>.
-        All Rights Reserved.
+        <span data-i18n="rights">All Rights Reserved.</span>
     </footer>
+
+    <!-- LANGUAGE SCRIPT -->
+    <script>
+        const translations = {
+            id: {
+                navAbout: "Tentang",
+                navExperience: "Pengalaman",
+                navProjects: "Proyek",
+                navSkills: "Keahlian",
+                navCertificates: "Sertifikat",
+                navContact: "Kontak",
+
+                eyebrow: "● PORTOFOLIO PRIBADI",
+                greeting: "Halo, saya",
+                profession: "Statistika · Data & Analytics",
+                heroDescription: "Saya tertarik mengubah data menjadi informasi yang bermakna melalui pengolahan data, analisis statistik, dan visualisasi. Saya senang belajar, memecahkan masalah, dan bekerja dengan detail.",
+                projectButton: "Jelajahi Proyek ↗",
+                cvButton: "Unduh CV ↓",
+                cvIndonesia: "📄 CV Bahasa Indonesia",
+                cvEnglish: "📄 English CV",
+                linkedin: "LinkedIn ↗",
+                contactMe: "Hubungi Saya",
+                photoPlaceholder: "Foto Profil\nAkan Ditambahkan",
+
+                aboutLabel: "GET TO KNOW ME",
+                aboutTitle: "Tentang Saya",
+                aboutSubtitle: "Mengenal lebih dekat latar belakang dan minat saya.",
+                aboutDescription: "Saya adalah pribadi yang memiliki ketertarikan pada bidang statistika dan analisis data. Saya senang mempelajari cara mengolah data, menemukan pola, serta menyajikan informasi menjadi lebih mudah dipahami. Melalui portofolio ini, saya ingin membagikan perjalanan pendidikan, pengalaman, dan hasil pekerjaan saya.",
+                education: "🎓 Pendidikan",
+                educationDescription: "Informasi pendidikan saya.",
+                interest: "📊 Bidang Minat",
+                interestDescription: "Statistika dan analisis data.",
+                development: "🌷 Pengembangan",
+                developmentDescription: "Belajar dan berkembang secara profesional.",
+
+                journeyLabel: "MY JOURNEY",
+                experienceTitle: "Pengalaman",
+                experienceSubtitle: "Perjalanan pendidikan dan pengalaman profesional.",
+                educationLabel: "PENDIDIKAN",
+                educationCard: "Riwayat Pendidikan",
+                educationCardDescription: "Tambahkan nama universitas, program studi, dan tahun pendidikan.",
+                workLabel: "PENGALAMAN KERJA",
+                workCard: "Pengalaman Profesional",
+                workDescription: "Tambahkan pengalaman magang, pekerjaan, dan kegiatan profesional.",
+                organizationLabel: "ORGANISASI",
+                organizationCard: "Organisasi & Kepanitiaan",
+                organizationDescription: "Tambahkan pengalaman organisasi, kepanitiaan, dan kegiatan lainnya.",
+
+                worksLabel: "MY WORKS",
+                projectsTitle: "Proyek Saya",
+                projectsSubtitle: "Beberapa karya dan proyek yang pernah saya kerjakan.",
+                analysisCard: "Analisis Data",
+                analysisDescription: "Tambahkan proyek analisis data dan metode yang digunakan.",
+                visualCard: "Visualisasi Data",
+                visualDescription: "Tampilkan hasil visualisasi, grafik, dan dashboard.",
+                researchCard: "Penelitian",
+                researchDescription: "Tambahkan penelitian akademik atau tugas akhir.",
+
+                skillsLabel: "WHAT I CAN DO",
+                skillsTitle: "Keahlian",
+                skillsSubtitle: "Bidang kemampuan dan tools yang saya pelajari.",
+
+                achievementLabel: "MY ACHIEVEMENTS",
+                certificatesTitle: "Sertifikat",
+                certificatesSubtitle: "Pelatihan, seminar, dan pencapaian yang pernah diikuti.",
+                certificateOne: "Sertifikat 01",
+                certificateTwo: "Sertifikat 02",
+                certificateThree: "Sertifikat 03",
+                certificateDescription: "Tambahkan nama pelatihan dan tahun penerbitan.",
+
+                connectLabel: "LET'S CONNECT",
+                contactTitle: "Hubungi Saya",
+                contactDescription: "Terima kasih telah mengunjungi portofolio saya. Saya terbuka untuk berjejaring, berkolaborasi, dan kesempatan profesional lainnya.",
+                emailButton: "Kirim Email ✉",
+                rights: "All Rights Reserved."
+            },
+
+            en: {
+                navAbout: "About",
+                navExperience: "Experience",
+                navProjects: "Projects",
+                navSkills: "Skills",
+                navCertificates: "Certificates",
+                navContact: "Contact",
+
+                eyebrow: "● PERSONAL PORTFOLIO",
+                greeting: "Hello, I'm",
+                profession: "Statistics · Data & Analytics",
+                heroDescription: "I am interested in transforming data into meaningful information through data processing, statistical analysis, and visualization. I enjoy learning, solving problems, and working with attention to detail.",
+                projectButton: "Explore Projects ↗",
+                cvButton: "Download CV ↓",
+                cvIndonesia: "📄 Indonesian CV",
+                cvEnglish: "📄 English CV",
+                linkedin: "LinkedIn ↗",
+                contactMe: "Contact Me",
+                photoPlaceholder: "Profile Photo\nComing Soon",
+
+                aboutLabel: "GET TO KNOW ME",
+                aboutTitle: "About Me",
+                aboutSubtitle: "Get to know my background and interests.",
+                aboutDescription: "I am an individual with a strong interest in statistics and data analysis. I enjoy learning how to process data, identify patterns, and present information in an accessible way. Through this portfolio, I would like to share my educational journey, experiences, and work.",
+                education: "🎓 Education",
+                educationDescription: "My educational background.",
+                interest: "📊 Areas of Interest",
+                interestDescription: "Statistics and data analysis.",
+                development: "🌷 Development",
+                developmentDescription: "Learning and growing professionally.",
+
+                journeyLabel: "MY JOURNEY",
+                experienceTitle: "Experience",
+                experienceSubtitle: "My educational journey and professional experience.",
+                educationLabel: "EDUCATION",
+                educationCard: "Education Background",
+                educationCardDescription: "Add your university, study program, and education years.",
+                workLabel: "WORK EXPERIENCE",
+                workCard: "Professional Experience",
+                workDescription: "Add your internship, employment, and professional activities.",
+                organizationLabel: "ORGANIZATION",
+                organizationCard: "Organization & Committees",
+                organizationDescription: "Add your organizational, committee, and other activities.",
+
+                worksLabel: "MY WORKS",
+                projectsTitle: "My Projects",
+                projectsSubtitle: "Some of the projects and work I have completed.",
+                analysisCard: "Data Analysis",
+                analysisDescription: "Add your data analysis projects and the methods used.",
+                visualCard: "Data Visualization",
+                visualDescription: "Showcase your visualizations, charts, and dashboards.",
+                researchCard: "Research",
+                researchDescription: "Add your academic research or final project.",
+
+                skillsLabel: "WHAT I CAN DO",
+                skillsTitle: "Skills",
+                skillsSubtitle: "My areas of expertise and the tools I have learned.",
+
+                achievementLabel: "MY ACHIEVEMENTS",
+                certificatesTitle: "Certificates",
+                certificatesSubtitle: "Training, seminars, and achievements I have completed.",
+                certificateOne: "Certificate 01",
+                certificateTwo: "Certificate 02",
+                certificateThree: "Certificate 03",
+                certificateDescription: "Add the training name and year of issue.",
+
+                connectLabel: "LET'S CONNECT",
+                contactTitle: "Contact Me",
+                contactDescription: "Thank you for visiting my portfolio. I am open to networking, collaboration, and other professional opportunities.",
+                emailButton: "Send an Email ✉",
+                rights: "All Rights Reserved."
+            }
+        };
+
+        function setLanguage(language) {
+            const dictionary = translations[language];
+
+            document.documentElement.lang = language;
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                const key = element.dataset.i18n;
+
+                if (dictionary[key]) {
+                    element.textContent = dictionary[key];
+                }
+            });
+
+            document.getElementById("langID").classList.toggle(
+                "active", language === "id"
+            );
+
+            document.getElementById("langEN").classList.toggle(
+                "active", language === "en"
+            );
+
+            document.title = language === "id"
+                ? "Septiara Santi Anggriany | Portofolio"
+                : "Septiara Santi Anggriany | Portfolio";
+        }
+
+        setLanguage("id");
+
+        document.addEventListener("click", function(event) {
+            const dropdown = document.querySelector(".cv-dropdown");
+
+            if (dropdown && !dropdown.contains(event.target)) {
+                dropdown.removeAttribute("open");
+            }
+        });
+    </script>
 
 </body>
 </html>
