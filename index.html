@@ -145,10 +145,14 @@
             margin-bottom: 18px;
         }
 
-        .hero h1 span {
+        .hero h1 .name {
             color: var(--pink-dark);
         }
 
+        .hero h1 .greeting {
+            color: var(--dark);
+        }
+        
         .hero h3 {
             font-size: 17px;
             margin-bottom: 17px;
@@ -572,8 +576,8 @@
             </div>
 
             <h1>
-                <span data-i18n="greeting">Halo, saya</span><br>
-                <span>Septiara Santi Anggriany.</span>
+                <span class="greeting" data-i18n="greeting">Halo, saya</span><br>
+                <span class="name">Septiara Santi Anggriany.</span>
             </h1>
 
             <h3 data-i18n="profession">
