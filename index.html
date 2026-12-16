@@ -729,6 +729,36 @@
                 padding: 8px 11px;
             }
         }
+
+        /* EXPERIENCE DESCRIPTION - BULLET POINTS */
+
+        .experience-points {
+            padding-left: 20px;
+            margin: 0 0 24px;
+            color: var(--gray);
+        }
+
+        .experience-points li {
+            font-size: 14px;
+            line-height: 1.9;
+            padding-left: 4px;
+            margin-bottom: 9px;
+        }
+
+        .experience-points li::marker {
+            color: var(--pink);
+        }
+
+        @media (max-width: 550px) {
+            .experience-points {
+                padding-left: 18px;
+            }
+
+            .experience-points li {
+                font-size: 13px;
+                line-height: 1.8;
+            }
+        }
     </style>
 </head>
 
