@@ -759,6 +759,21 @@
                 line-height: 1.8;
             }
         }
+
+        @media (max-width: 550px) {
+            .thesis-card {
+                padding: 18px;
+            }
+
+            .project-links {
+                flex-direction: column;
+            }
+
+            .project-links .btn {
+                text-align: center;
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 
@@ -1077,8 +1092,85 @@
         </div>
     </div>
 
-    <!-- BAGIAN PENDIDIKAN DAN ORGANISASI AKAN DITAMBAHKAN -->
+    <!-- EDUCATION -->
+    <div class="experience-group">
 
+        <div class="experience-heading">
+            <span>PENDIDIKAN</span>
+        </div>
+
+        <div class="timeline">
+            <article class="timeline-item">
+                <div class="timeline-date">
+                    2021 – 2025
+                </div>
+
+                <div class="timeline-content">
+                    <span class="timeline-label">
+                        PENDIDIKAN
+                    </span>
+
+                    <h3>Universitas Bengkulu</h3>
+
+                    <h4>
+                        Sarjana Statistika (S1)
+                    </h4>
+
+                    <p>
+                        Indeks Prestasi Kumulatif (IPK):
+                        <strong>3,38 / 4,00</strong>
+                    </p>
+
+                    <p>
+                        Menempuh pendidikan di bidang Statistika
+                        dengan mempelajari metode statistik,
+                        pengolahan data, analisis, pemodelan,
+                        serta interpretasi hasil penelitian.
+                    </p>
+
+                    <div class="skill-tags">
+                        <span>Statistics</span>
+                        <span>Data Analysis</span>
+                        <span>Statistical Modeling</span>
+                        <span>Data Processing</span>
+                    </div>
+
+                    <!-- ACADEMIC WORK -->
+                    <div class="thesis-card">
+
+                        <span class="timeline-label">
+                            KARYA AKADEMIK
+                        </span>
+
+                        <h4>Skripsi</h4>
+
+                        <h3>
+                            Simulasi Model Epidemi Stokastik 
+                            DTMC SVIRS pada Penyebaran Penyakit 
+                            Tuberkulosis di Provinsi Bengkulu
+                        </h3>
+
+                        <div class="project-links">
+                            <a href="documents/skripsi.pdf"
+                                class="btn btn-primary"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                Baca Skripsi ↗
+                            </a>
+
+                            <a href="documents/skripsi.pdf"
+                                class="btn btn-outline"
+                                download="Skripsi_Septiara_Santi_Anggriany.pdf">
+                                Unduh PDF ↓
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
 </section>
 
 
